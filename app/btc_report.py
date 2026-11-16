@@ -180,7 +180,8 @@ def analyse(df: pd.DataFrame, capital: float = 1000.0, risk_pct: float = 1.0,
                        "ต่อเนื่องจากการหลุดกรอบล่าง ขายเมื่อเด้งเข้าใกล้เส้นที่หลุด")
         bias = "Bearish (หลุดกรอบล่าง)"
 
-    return {"date": df.index[-1].strftime("%Y-%m-%d"), "price": px, "rsi": float(r[-1]), "rsi_prev": float(r[-5]),
+    return {"date": (df.index[-1] + pd.Timedelta(days=7)).strftime("%Y-%m-%d"),   # weekly candle CLOSE date
+            "week_open": df.index[-1].strftime("%Y-%m-%d"), "price": px, "rsi": float(r[-1]), "rsi_prev": float(r[-5]),
             "ath": ath, "upper": upper_now, "lower": lower_now, "upper_wk_pct": up.weekly_pct,
             "upper_next": up.at(times[-1] + pd.Timedelta(weeks=1)),
             "position": position, "state": state, "dist_upper": dist_upper, "breakout_date":
@@ -192,7 +193,7 @@ def analyse(df: pd.DataFrame, capital: float = 1000.0, risk_pct: float = 1.0,
 
 def format_report(x: dict[str, Any], events: Optional[list[str]] = None) -> tuple[str, str]:
     pos_th = {"ABOVE": "เหนือกรอบขาลง (Breakout แล้ว)", "INSIDE": "อยู่ในกรอบขาลง", "BELOW": "หลุดกรอบล่าง"}
-    lines = [f"📊 BTCUSDT Weekly · ปิดสัปดาห์ {x['date']}",
+    lines = [f"📊 BTCUSDT Weekly · แท่งที่ปิดเช้าวันจันทร์ {x['date']} 07:00",
              f"ราคา {_r(x['price'])} · RSI {x['rsi']:.0f} ({'↑' if x['rsi'] > x['rsi_prev'] else '↓'} จาก {x['rsi_prev']:.0f} เมื่อ 4 สัปดาห์ก่อน)"
              + (f" · แดงติดกัน {x['red_streak']} สัปดาห์" if x["red_streak"] >= 3 else ""),
              "",
