@@ -149,6 +149,17 @@ def analyse(df: pd.DataFrame, capital: float = 1000.0, risk_pct: float = 1.0,
                               reverse=True),
                        f"Weekly ปิดต่ำกว่า {_r(upper_now * 0.97)} (กลับเข้ากรอบ = Breakout หลอก)")
         bias = "Neutral → Bullish ตราบที่ยืนเหนือเส้นกรอบบน" if state == "BREAKOUT_RETEST" else "Bullish (วิ่งห่างเส้นแล้ว รอย่อ ไม่ไล่ราคา)"
+    elif position == "INSIDE" and breakout_i is not None and n - breakout_i <= 30 \
+            and (C[breakout_i:n] > np.array([up.at(times[k]) for k in range(breakout_i, n)])).any():
+        # broke out, then closed back inside the channel = failed breakout (bull trap)
+        state = "FAILED_BREAKOUT"
+        short_p = plan("SHORT", upper_now * 0.965, upper_now * 0.995, upper_now * 1.05,
+                       sorted({_round_level(base), _round_level(channel_lows), _round_level(lower_now)}, reverse=True),
+                       f"ราคาเด้งขึ้นมาทดสอบเส้นกรอบบนจากด้านล่าง ({_r(upper_now * 0.965)}–{_r(upper_now * 0.995)}) แล้วไม่ผ่าน")
+        long_p = plan("LONG", upper_now * 1.01, upper_now * 1.04, upper_now * 0.95,
+                      sorted({_round_level(recent_hi), 100_000.0, _round_level(ath)}),
+                      f"Weekly ปิดกลับเหนือ {_r(upper_now * 1.01)} (ยึดเส้นคืนได้)")
+        bias = "Bearish — Breakout หลอก (ปิดกลับเข้ากรอบขาลง)"
     elif position == "INSIDE":
         state = "IN_CHANNEL"
         long_p = plan("LONG", upper_now * 1.01, upper_now * 1.04, upper_now * 0.95,
@@ -191,6 +202,8 @@ def format_report(x: dict[str, Any], events: Optional[list[str]] = None) -> tupl
              + (f" · กรอบล่าง ≈ {_r(x['lower'])}" if x["lower"] else "")]
     if x["state"] == "BREAKOUT_RETEST":
         lines.append("➡️ กำลัง Retest เส้นที่ทะลุ = จุดตัดสินใจ")
+    elif x["state"] == "FAILED_BREAKOUT":
+        lines.append(f"⚠️ Breakout หลอก: เคยทะลุขึ้นเมื่อ {x['breakout_date']} แต่ตอนนี้ปิดกลับเข้ากรอบ")
     d = x["div"]
     if d is not None:
         kind = "Bullish" if d.side == "BULL" else "Bearish"
@@ -205,6 +218,9 @@ def format_report(x: dict[str, Any], events: Optional[list[str]] = None) -> tupl
                 f"รอราคาย่อมาโซน {_r(L['entry_lo'])}–{_r(L['entry_hi'])} แล้วดูว่ายืนได้ไหม")
     elif x["state"] == "BREAKOUT_EXTENDED":
         todo = f"ห้ามไล่ราคา · ตั้งเตือนที่ {_r(L['entry_hi'])} แล้วรอ Retest"
+    elif x["state"] == "FAILED_BREAKOUT":
+        todo = (f"แผน Long ถูกยกเลิก (ปิดหลุดเส้น) · ถ้ามี Long ค้างให้ออกตาม SL · "
+                f"Short เมื่อเด้งขึ้นมา {_r(S['entry_lo'])}–{_r(S['entry_hi'])} แล้วไม่ผ่าน · ไม่ต้องรีบ")
     elif x["state"] == "IN_CHANNEL":
         todo = f"ยังไม่มีจุดเข้า · Long เมื่อ Weekly ปิดเหนือ {_r(L['entry_lo'])} · Short เมื่อปิดต่ำกว่า {_r(S['entry_hi'])}"
     else:

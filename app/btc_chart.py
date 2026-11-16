@@ -73,7 +73,8 @@ def render(df: pd.DataFrame, x: dict[str, Any], out: Path, weeks: int = 78, ahea
     level(L["sl"], SL_C, "SL long")
     for i, (tp, rr) in enumerate(L["tps"]):
         level(tp, TP_C, f"TP{i + 1} {rr:.1f}R")
-    band(S["entry_lo"], S["entry_hi"], SHORT_C, "SHORT if weekly close below", alpha=0.14)
+    band(S["entry_lo"], S["entry_hi"], SHORT_C,
+         "SHORT zone (retest from below)" if x["state"] == "FAILED_BREAKOUT" else "SHORT if weekly close below", alpha=0.18)
     level(S["sl"], "#ff9f43", "SL short", ls=":")
     for i, (tp, rr) in enumerate(S["tps"]):
         ax.hlines(tp, t[-1], x_end, color=SHORT_C, lw=0.8, ls=":")
@@ -119,6 +120,7 @@ def render(df: pd.DataFrame, x: dict[str, Any], out: Path, weeks: int = 78, ahea
             pass
 
     state = {"BREAKOUT_RETEST": "Breakout -> RETEST (decision zone)", "BREAKOUT_EXTENDED": "Breakout - extended, wait for pullback",
+             "FAILED_BREAKOUT": "FAILED breakout - back inside channel (Long plan cancelled)",
              "IN_CHANNEL": "Inside descending channel", "BREAKDOWN": "Broke below channel"}[x["state"]]
     fig.text(0.07, 0.955, f"BTCUSDT · 1W · close {x['date']}   {px:,.0f}   RSI {x['rsi']:.0f}", color=TXT, fontsize=13, fontweight="bold")
     fig.text(0.07, 0.928, f"{state}   ·   channel top this week {x['upper']:,.0f}  next week {x['upper_next']:,.0f}",
