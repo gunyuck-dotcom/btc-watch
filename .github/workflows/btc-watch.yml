@@ -1,0 +1,61 @@
+name: BTC divergence watch
+
+on:
+  schedule:
+    - cron: "7 * * * *"        # every hour at :07 (UTC). GitHub may start a few minutes late.
+  workflow_dispatch:            # "Run workflow" button for a manual run / test
+    inputs:
+      analysis:
+        description: "Also send the weekly chart + analysis now"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write               # to save the watcher state back to the repo
+
+concurrency:
+  group: btc-watch
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Scan BTC and send alerts
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BINANCE_DATA_URL: https://data-api.binance.vision
+          BTC_CAPITAL_USDT: ${{ vars.BTC_CAPITAL_USDT || '1000' }}
+          BTC_RISK_PCT: ${{ vars.BTC_RISK_PCT || '1' }}
+          BTC_MAX_LEVERAGE: ${{ vars.BTC_MAX_LEVERAGE || '3' }}
+        run: python -m app.btc_watch --once
+
+      - name: Send weekly analysis now (manual runs only, when asked)
+        if: github.event_name == 'workflow_dispatch' && inputs.analysis
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BINANCE_DATA_URL: https://data-api.binance.vision
+          BTC_CAPITAL_USDT: ${{ vars.BTC_CAPITAL_USDT || '1000' }}
+          BTC_RISK_PCT: ${{ vars.BTC_RISK_PCT || '1' }}
+        run: python -m app.btc_watch --analysis
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "btc-watch-bot"
+          git config user.email "btc-watch-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "watcher state $(date -u +%F' '%H:%M)"
+          git push || (git pull --rebase && git push)
