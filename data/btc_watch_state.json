@@ -43,7 +43,9 @@
    "mfe_R": 0.11,
    "exit": 61381.14117395967,
    "exit_time": "2026-11-20 00:00",
-   "R": -1.0
+   "R": -1.0,
+   "aligned": false,
+   "weekly_state": "FAILED_BREAKOUT"
   }
  ],
  "last_weekly": "2026-W47",

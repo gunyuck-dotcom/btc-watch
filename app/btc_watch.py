@@ -55,6 +55,31 @@ TF: dict[str, tuple[str, DivConfig]] = {
     "1w": ("spot", DivConfig()),
 }
 TF_HOURS = {"4h": 4, "1d": 24, "1w": 168}
+
+# Weekly trend filter: 4H/1D signals that fight the weekly structure are NOT alerted
+# (still recorded as paper trades tagged aligned=False so the study can compare both groups).
+WEEKLY_BIAS = {"FAILED_BREAKOUT": "BEAR", "BREAKDOWN": "BEAR", "IN_CHANNEL": "NEUTRAL",
+               "BREAKOUT_RETEST": "BULL", "BREAKOUT_EXTENDED": "BULL"}
+BIAS_TH = {"BEAR": "ขาลง", "BULL": "ขาขึ้น", "NEUTRAL": "กลาง"}
+
+
+def weekly_bias(weekly_df: Optional[pd.DataFrame]) -> tuple[str, str]:
+    """(bias, weekly state) from the channel analysis of the last closed weekly candle."""
+    if weekly_df is None:
+        return "NEUTRAL", "UNKNOWN"
+    try:
+        from .btc_report import analyse
+        state = analyse(weekly_df[["open", "high", "low", "close"]])["state"]
+        return WEEKLY_BIAS.get(state, "NEUTRAL"), state
+    except Exception as e:
+        log.error("weekly bias failed: %s", e)
+        return "NEUTRAL", "UNKNOWN"
+
+
+def is_aligned(tf: str, side: str, bias: str) -> bool:
+    if tf == "1w" or bias == "NEUTRAL":
+        return True
+    return not ((bias == "BEAR" and side == "LONG") or (bias == "BULL" and side == "SHORT"))
 TH_MODE = {"immediate": "เข้าทันที (เขา/ฐานที่ 2 คอนเฟิร์ม)", "break": "ทะลุแนวคอนเฟิร์ม", "third": "เขา/ฐานที่ 3"}
 
 DATA.mkdir(parents=True, exist_ok=True)
@@ -257,9 +282,15 @@ def stats(trades: list[dict[str, Any]]) -> str:
     closed = [t for t in trades if t["status"] == "CLOSED"]
     if not closed:
         return f"ยังไม่มี Paper trade ที่ปิด (เปิดอยู่ {sum(t['status'] == 'OPEN' for t in trades)})"
-    rs = np.array([t["R"] for t in closed])
-    pf = rs[rs > 0].sum() / -rs[rs < 0].sum() if (rs < 0).any() else float("inf")
-    lines = [f"ปิดแล้ว {len(rs)} ไม้ · ชนะ {np.mean(rs > 0) * 100:.0f}% · รวม {rs.sum():+.2f}R · เฉลี่ย {rs.mean():+.2f}R · PF {pf:.2f}"]
+    def line(label: str, group: list[dict[str, Any]]) -> str:
+        if not group:
+            return f"{label}: ยังไม่มีไม้ที่ปิด"
+        rs = np.array([t["R"] for t in group])
+        pf = rs[rs > 0].sum() / -rs[rs < 0].sum() if (rs < 0).any() else float("inf")
+        return (f"{label}: {len(rs)} ไม้ · ชนะ {np.mean(rs > 0) * 100:.0f}% · รวม {rs.sum():+.2f}R · "
+                f"เฉลี่ย {rs.mean():+.2f}R · PF {pf:.2f}")
+    lines = [line("✅ ตามเทรนด์ Weekly (ที่แจ้งเตือน)", [t for t in closed if t.get("aligned", True)]),
+             line("🚫 สวนเทรนด์ (กรองทิ้ง ไม่แจ้ง)", [t for t in closed if not t.get("aligned", True)])]
     for key in sorted({(t["tf"], t["mode"]) for t in closed}):
         sub = np.array([t["R"] for t in closed if (t["tf"], t["mode"]) == key])
         lines.append(f"  {key[0]} {key[1]}: {len(sub)} ไม้, รวม {sub.sum():+.2f}R")
@@ -280,19 +311,28 @@ def run_once() -> None:
     new_alerts = 0
 
     weekly_df: Optional[pd.DataFrame] = None
+    try:                                         # weekly first: its structure filters the 4H/1D signals
+        weekly_df = klines("1w", limit=1000)
+    except Exception as e:
+        log.error("klines 1w failed: %s", e)
+    bias, wstate = weekly_bias(weekly_df)
+    st["weekly_bias"] = {"bias": bias, "state": wstate}
     for tf, (market, cfg) in TF.items():
-        try:
-            df = klines(tf, limit=1500 if market == "futures" else 1000)
-        except Exception as e:
-            log.error("klines %s failed: %s", tf, e)
-            continue
         if tf == "1w":
-            weekly_df = df
+            if weekly_df is None:
+                continue
+            df = weekly_df
+        else:
+            try:
+                df = klines(tf, limit=1500 if market == "futures" else 1000)
+            except Exception as e:
+                log.error("klines %s failed: %s", tf, e)
+                continue
         # 1) manage open paper trades on this timeframe
         for t in st["trades"]:
             if t["status"] == "OPEN" and t["tf"] == tf:
                 msg = update_trade(t, df, cfg)
-                if msg:
+                if msg and t.get("aligned", True):
                     notify(env, f"BTC paper trade closed ({tf})", msg, tags="checkered_flag")
         # 2) new signals
         for s in find_signals(SYMBOL, "btc", df, cfg):
@@ -308,9 +348,13 @@ def run_once() -> None:
             trade = {"id": len(st["trades"]) + 1, "tf": tf, "side": side, "mode": s.mode, "p1": s.p1, "p2": s.p2,
                      "entry_time": s.entry_time, "entry": s.entry, "sl0": s.stop, "sl": s.stop, "risk": risk,
                      "ext": s.entry, "be": False, "bars": 0, "last_bar": s.entry_time, "status": "OPEN",
-                     "rsi1": s.rsi1, "rsi2": s.rsi2, "alerted_at": now.isoformat()}
+                     "rsi1": s.rsi1, "rsi2": s.rsi2, "alerted_at": now.isoformat(),
+                     "aligned": is_aligned(tf, side, bias), "weekly_state": wstate}
             update_trade(trade, df, cfg)     # catch up if the PC was asleep since the signal bar
             st["trades"].append(trade)
+            if not trade["aligned"]:         # counter-trend: track silently, no alert
+                log.info("filtered %s %s %s (weekly %s)", tf, side, s.mode, wstate)
+                continue
             new_alerts += 1
             emoji = "🟢" if side == "LONG" else "🔴"
             body = (f"{emoji} {side} BTCUSDT Futures · TF {tf.upper()} · {TH_MODE[s.mode]}\n"
@@ -318,6 +362,7 @@ def run_once() -> None:
                     f"Entry ≈ {s.entry:,.0f} (ปิดแท่ง {s.entry_time} UTC)\n"
                     f"SL {s.stop:,.0f} ({risk / s.entry * 100:.1f}%) · เป้าอ้างอิง 2R {s.entry + (2 if side == 'LONG' else -2) * risk:,.0f}\n"
                     f"บริหาร: ถึง +1R เลื่อน SL ไปทุน แล้ว trailing 3×ATR\n"
+                    f"เทรนด์ Weekly: {BIAS_TH[bias]} ({wstate}) ✅ ไม้นี้ไปทางเดียวกับเทรนด์ใหญ่\n"
                     f"{size_hint(env, s.entry, s.stop)}\n"
                     f"บันทึกเป็น Paper trade #{trade['id']} แล้ว · ไม่ใช่คำแนะนำการลงทุน")
             notify(env, f"BTC {side} signal {tf.upper()} ({s.mode})", body, priority="high",
@@ -337,7 +382,7 @@ def run_once() -> None:
     # 4) final 90-day report
     if not st.get("final_sent") and now - started >= timedelta(days=STUDY_DAYS):
         report = (f"สรุปผลวิจัย 3 เดือน BTC Divergence ({started:%Y-%m-%d} → {now:%Y-%m-%d})\n{stats(st['trades'])}\n\n"
-                  "เกณฑ์ที่ตั้งไว้ล่วงหน้า: ผ่านเมื่อ ≥ 10 ไม้ที่ปิดแล้ว และ PF > 1.3 และรวม R > 0\n"
+                  "เกณฑ์ที่ตั้งไว้ล่วงหน้า (วัดกลุ่มตามเทรนด์ Weekly): ผ่านเมื่อ ≥ 10 ไม้ที่ปิดแล้ว และ PF > 1.3 และรวม R > 0\n"
                   "ส่งไฟล์ data/btc_watch_trades.csv ให้ Claude วิเคราะห์ต่อ")
         (DATA / "btc_study_report.txt").write_text(report, encoding="utf-8")
         notify(env, "BTC divergence study - 90-day result", report, priority="high", tags="trophy")
