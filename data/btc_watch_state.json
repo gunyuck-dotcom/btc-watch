@@ -48,9 +48,9 @@
    "weekly_state": "FAILED_BREAKOUT"
   }
  ],
- "last_weekly": "2026-W47",
+ "last_weekly": "2026-W48",
  "final_sent": false,
- "last_run": "2026-11-22T23:46:33.620911+00:00",
+ "last_run": "2026-11-23T01:14:23.111618+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "FAILED_BREAKOUT"
