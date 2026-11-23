@@ -7,10 +7,13 @@
   "1w|BEAR|immediate|2024-01-08 00:00",
   "1w|BEAR|third|2021-02-15 00:00",
   "1w|BEAR|third|2021-04-12 00:00",
+  "4h|BEAR|break|2026-06-15 12:00",
   "4h|BEAR|break|2026-08-28 00:00",
+  "4h|BEAR|immediate|2026-06-15 12:00",
   "4h|BEAR|immediate|2026-07-05 20:00",
   "4h|BEAR|immediate|2026-08-25 00:00",
   "4h|BEAR|immediate|2026-08-28 00:00",
+  "4h|BEAR|third|2026-06-15 12:00",
   "4h|BEAR|third|2026-07-05 20:00",
   "4h|BEAR|third|2026-08-25 00:00",
   "4h|BEAR|third|2026-08-28 00:00",
@@ -50,7 +53,7 @@
  ],
  "last_weekly": "2026-W48",
  "final_sent": false,
- "last_run": "2026-11-23T19:04:53.734350+00:00",
+ "last_run": "2026-11-23T20:09:04.653119+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "FAILED_BREAKOUT"
