@@ -28,6 +28,9 @@ from .weekly_div import find_signals
 STATE_FILE = DATA / "gold_watch_state.json"
 TRADES_CSV = DATA / "gold_watch_trades.csv"
 DASH_URL = "https://gunyuck-dotcom.github.io/btc-watch/#gold"
+# Back-test (data/research_gold.txt): 1D signals that follow the weekly trend were the only positive slice
+# (PF 2.0, n=12); 4H lost in most years. So 4H is tracked as paper only and does not push alerts.
+ALERT_TFS = {"1d", "1w"}
 
 
 def gk(tf: str, limit: int = 1000) -> pd.DataFrame:
@@ -77,7 +80,7 @@ def run_once() -> None:
                 msg = update_trade(t, df, cfg)
                 if msg:
                     jlog(st, "close", f"GOLD #{t['id']} {t['tf']} {t['side']} {t['R']:+.2f}R" + ("" if t.get("aligned", True) else " (filtered)"))
-                    if t.get("aligned", True):
+                    if t.get("aligned", True) and not t.get("silent"):
                         notify(env, f"GOLD paper trade closed ({tf})", "🥇 GOLD " + msg, tags="checkered_flag")
         for s in find_signals(GOLD_SYMBOL, "gold", df, cfg):
             key = sig_key(tf, s)
@@ -97,6 +100,10 @@ def run_once() -> None:
             st["trades"].append(trade)
             if not trade["aligned"]:
                 jlog(st, "filter", f"GOLD #{trade['id']} {tf} {side} {s.mode} @ {s.entry:,.0f} blocked: weekly {wstate}")
+                continue
+            if tf not in ALERT_TFS:          # research: gold 4H divergence lost money 2021-2025 -> paper only, no push
+                trade["silent"] = True
+                jlog(st, "enter", f"GOLD #{trade['id']} {tf} {side} {s.mode} @ {s.entry:,.0f} SL {s.stop:,.0f} (paper only, no alert)")
                 continue
             jlog(st, "enter", f"GOLD #{trade['id']} {tf} {side} {s.mode} @ {s.entry:,.0f} SL {s.stop:,.0f} · RSI {s.rsi1}->{s.rsi2}")
             emoji = "🟢" if side == "LONG" else "🔴"

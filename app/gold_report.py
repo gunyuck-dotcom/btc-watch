@@ -83,7 +83,12 @@ def analyse_gold(df: pd.DataFrame, capital: float = 1000.0, risk_pct: float = 1.
         entry = (lo + hi) / 2
         risk = abs(entry - sl)
         k = 1 if side == "LONG" else -1
-        tps = sorted({_round(t) for t in tps if (t - entry) * k > risk * 0.8}, reverse=(k == -1))[:3]
+        cand = sorted({_round(t) for t in tps if (t - entry) * k > risk * 0.8}, reverse=(k == -1))
+        tps = []
+        for t in cand:                      # keep targets at least 0.5R apart
+            if not tps or abs(t - tps[-1]) >= 0.5 * risk:
+                tps.append(t)
+        tps = tps[:3]
         qty = capital * risk_pct / 100 / risk
         return {"side": side, "trigger": trigger, "entry_lo": lo, "entry_hi": hi, "sl": sl,
                 "sl_pct": risk / entry * 100, "tps": [(t, abs(t - entry) / risk) for t in tps],
