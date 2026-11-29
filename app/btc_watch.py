@@ -63,6 +63,12 @@ WEEKLY_BIAS = {"FAILED_BREAKOUT": "BEAR", "BREAKDOWN": "BEAR", "IN_CHANNEL": "NE
 BIAS_TH = {"BEAR": "ขาลง", "BULL": "ขาขึ้น", "NEUTRAL": "กลาง"}
 
 
+def jlog(st: dict[str, Any], kind: str, text: str) -> None:
+    """Decision log shown on the dashboard (every decision gets a reason). Keeps the last 300 lines."""
+    st.setdefault("log", []).append({"t": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), "kind": kind, "text": text})
+    st["log"] = st["log"][-300:]
+
+
 def weekly_bias(weekly_df: Optional[pd.DataFrame]) -> tuple[str, str]:
     """(bias, weekly state) from the channel analysis of the last closed weekly candle."""
     if weekly_df is None:
@@ -316,7 +322,11 @@ def run_once() -> None:
     except Exception as e:
         log.error("klines 1w failed: %s", e)
     bias, wstate = weekly_bias(weekly_df)
+    prev = st.get("weekly_bias", {}).get("state")
     st["weekly_bias"] = {"bias": bias, "state": wstate}
+    if prev and prev != wstate:
+        jlog(st, "trend", f"Weekly {prev} -> {wstate} ({BIAS_TH[bias]})")
+    st["scans"] = st.get("scans", 0) + 1
     for tf, (market, cfg) in TF.items():
         if tf == "1w":
             if weekly_df is None:
@@ -332,6 +342,8 @@ def run_once() -> None:
         for t in st["trades"]:
             if t["status"] == "OPEN" and t["tf"] == tf:
                 msg = update_trade(t, df, cfg)
+                if msg:
+                    jlog(st, "close", f"#{t['id']} {t['tf']} {t['side']} {t['R']:+.2f}R" + ("" if t.get("aligned", True) else " (filtered)"))
                 if msg and t.get("aligned", True):
                     notify(env, f"BTC paper trade closed ({tf})", msg, tags="checkered_flag")
         # 2) new signals
@@ -354,8 +366,10 @@ def run_once() -> None:
             st["trades"].append(trade)
             if not trade["aligned"]:         # counter-trend: track silently, no alert
                 log.info("filtered %s %s %s (weekly %s)", tf, side, s.mode, wstate)
+                jlog(st, "filter", f"#{trade['id']} {tf} {side} {s.mode} @ {s.entry:,.0f} blocked: weekly {wstate}")
                 continue
             new_alerts += 1
+            jlog(st, "enter", f"#{trade['id']} {tf} {side} {s.mode} @ {s.entry:,.0f} SL {s.stop:,.0f} · RSI {s.rsi1}->{s.rsi2}")
             emoji = "🟢" if side == "LONG" else "🔴"
             body = (f"{emoji} {side} BTCUSDT Futures · TF {tf.upper()} · {TH_MODE[s.mode]}\n"
                     f"{'Bullish' if side == 'LONG' else 'Bearish'} divergence: RSI {s.rsi1} → {s.rsi2}\n"
@@ -374,6 +388,7 @@ def run_once() -> None:
     if st.get("last_weekly") != week:            # first run of each ISO week (weekly candle closes Mon 00:00 UTC)
         if weekly_df is not None:
             send_weekly_analysis(env, weekly_df)
+            jlog(st, "weekly", f"weekly report sent · {wstate}")
         if not first_run:
             day = (now - started).days
             notify(env, "BTC divergence study - weekly", f"สัปดาห์ที่ {day // 7 + 1} (วันที่ {day}/{STUDY_DAYS})\n{stats(st['trades'])}",
