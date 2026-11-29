@@ -1,0 +1,103 @@
+Gold divergence research · run 2026-11-29 08:18 UTC
+GC=F weekly 2000-08-28 → 2026-11-23 (1370 bars) · daily 6586 bars
+PAXGUSDT 4h 2020-08-28 → 2026-11-29 (13703 bars)
+
+=== GOLD 1W (GC=F) ===
+side  mode          n    2R<SL  move20%  med 26w  med 52w   avgR    PF
+BEAR  immediate     5    20.0%    40.0%   -12.8%   -15.2%  -0.45  0.25
+BEAR  break         2     0.0%   100.0%    16.3%    -3.7%  -0.18   0.0
+BEAR  third         5     0.0%    40.0%    -8.7%   -10.3%  -0.54   0.0
+BEAR  RANDOM      120     8.5%     8.4%    -5.1%    -9.6%   -0.5  0.19
+
+--- GOLD 1W (GC=F): R by year (all non-random signals) ---
+  2008:-0.1(3)  2010:-1.0(2)  2020:-2.0(2)  2024:-2.0(2)  2026:+0.5(1)
+
+=== GOLD 1D (GC=F) ===
+side  mode          n    2R<SL  move20%  med 26w  med 52w   avgR    PF
+BEAR  immediate    19    15.8%     0.0%    -1.7%    -1.6%  -0.43  0.41
+BEAR  break         5    20.0%     0.0%     2.7%     1.4%  -0.17  0.71
+BEAR  third        15    20.0%     0.0%    -0.4%     0.8%  -0.21  0.67
+BEAR  RANDOM      390    21.8%     2.6%    -1.6%    -2.2%  -0.23  0.63
+BULL  immediate     8    37.5%     0.0%     1.2%     3.8%    0.5  2.33
+BULL  break         4    25.0%     0.0%    -1.2%    -1.5%  -0.31  0.46
+BULL  third         6    50.0%     0.0%     2.0%     6.0%   1.21  4.64
+BULL  RANDOM      180    44.4%    16.1%     1.4%     2.0%   0.46  2.06
+
+--- GOLD 1D (GC=F): weekly trend filter split (EMA20W/50W) ---
+side  mode       group       n   2R<SL   avgR    PF
+BULL  immediate  aligned     5   40.0%   0.85  3.11
+BULL  immediate  counter     3   33.3%  -0.08  0.76
+BULL  break      aligned     2   50.0%   0.04  1.07
+BULL  break      counter     2    0.0%  -0.66   0.0
+BULL  third      aligned     3   66.7%   1.31  4.94
+BULL  third      counter     3   33.3%   1.11  4.34
+BEAR  immediate  aligned     1    0.0%   -1.0   0.0
+BEAR  immediate  counter    18   16.7%   -0.4  0.44
+BEAR  break      counter     5   20.0%  -0.17  0.71
+BEAR  third      aligned     1    0.0%   -1.0   0.0
+BEAR  third      counter    14   21.4%  -0.15  0.75
+ALL   aligned             n= 12  avgR +0.52  totalR +6.2  PF 2.04
+ALL   counter             n= 45  avgR -0.19  totalR -8.4  PF 0.70
+
+--- GOLD 1D (GC=F): R by year (all non-random signals) ---
+  2001:+2.7(5)  2002:-1.0(1)  2003:+7.9(9)  2005:-0.7(2)  2006:-1.0(1)  2008:-2.0(2)  2012:+4.4(2)  2014:+0.5(3)  2016:-0.5(5)  2018:-2.0(2)  2019:+1.4(3)  2020:-3.0(3)  2021:-2.0(3)  2022:-3.3(5)  2024:-1.0(1)  2025:-5.0(7)  2026:+2.4(3)
+
+=== GOLD 4H (PAXG) ===
+side  mode          n    2R<SL  move20%  med 26w  med 52w   avgR    PF
+BEAR  immediate    33    18.2%     0.0%    -0.3%    -0.7%   0.05   1.1
+BEAR  break        11     9.1%     0.0%    -0.6%    -2.3%  -0.51  0.24
+BEAR  third        29     6.9%     0.0%    -0.5%    -0.9%  -0.42  0.32
+BEAR  RANDOM      730    20.6%     0.4%    -0.1%    -0.4%  -0.22  0.61
+BULL  immediate    18    27.8%     5.6%     0.1%    -0.4%  -0.35  0.48
+BULL  break         7    42.9%    14.3%     0.8%     0.7%   0.09   1.2
+BULL  third        16    37.5%     6.2%     0.0%    -0.3%   0.19  1.61
+BULL  RANDOM      410    32.5%     1.5%    -0.1%    -0.1%  -0.03  0.93
+
+--- GOLD 4H (PAXG): weekly trend filter split (EMA20W/50W) ---
+side  mode       group       n   2R<SL   avgR    PF
+BULL  immediate  aligned    16   18.8%  -0.62  0.18
+BULL  immediate  counter     2  100.0%   1.81     –
+BULL  break      aligned     5   40.0%  -0.19  0.69
+BULL  break      counter     2   50.0%   0.78     –
+BULL  third      aligned    13   30.8%   0.08  1.22
+BULL  third      counter     3   66.7%   0.65     –
+BEAR  immediate  aligned     6   16.7%  -0.38  0.25
+BEAR  immediate  counter    27   18.5%   0.15  1.27
+BEAR  break      aligned     1    0.0%   -1.0   0.0
+BEAR  break      counter    10   10.0%  -0.46  0.28
+BEAR  third      aligned     4    0.0%   -1.0   0.0
+BEAR  third      counter    25    8.0%  -0.33  0.41
+ALL   aligned             n= 45  avgR -0.38  totalR -17.0  PF 0.39
+ALL   counter             n= 69  avgR -0.03  totalR -1.8  PF 0.95
+
+--- GOLD 4H (PAXG): R by year (all non-random signals) ---
+  2020:+2.2(7)  2021:-7.2(14)  2022:-5.3(32)  2023:-5.2(15)  2024:-6.7(11)  2025:-0.1(17)  2026:+3.6(18)
+
+--- BTC 4H (EMA proxy): weekly trend filter split (EMA20W/50W) ---
+side  mode       group       n   2R<SL   avgR    PF
+BULL  immediate  aligned    21   19.0%  -0.31  0.46
+BULL  immediate  counter    10   20.0%   -0.5  0.29
+BULL  break      aligned     7   14.3%  -0.21  0.63
+BULL  break      counter     4   25.0%   0.01  1.01
+BULL  third      aligned    14   28.6%    0.2  1.48
+BULL  third      counter     8   25.0%  -0.35   0.3
+BEAR  immediate  aligned    14   28.6%   0.15  1.36
+BEAR  immediate  counter    30   20.0%  -0.18  0.72
+BEAR  break      aligned     7   42.9%  -0.11  0.74
+BEAR  break      counter    10   50.0%   0.85  3.84
+BEAR  third      aligned    13   15.4%  -0.06  0.83
+BEAR  third      counter    28   25.0%  -0.19  0.65
+ALL   aligned             n= 76  avgR -0.06  totalR -4.6  PF 0.87
+ALL   counter             n= 90  avgR -0.11  totalR -9.9  PF 0.80
+
+--- BTC 1D (EMA proxy): weekly trend filter split (EMA20W/50W) ---
+side  mode       group       n   2R<SL   avgR    PF
+BULL  immediate  counter     1    0.0%   -1.0   0.0
+BULL  break      counter     1    0.0%   -1.0   0.0
+BULL  third      counter     1    0.0%   0.16     –
+BEAR  immediate  counter    10    0.0%  -0.75  0.06
+BEAR  break      counter     1    0.0%    0.5     –
+BEAR  third      counter     7    0.0%  -0.77   0.0
+ALL   counter             n= 21  avgR -0.68  totalR -14.2  PF 0.08
+
+อ่านผล: avgR > 0 และ PF > 1.3 พร้อมชนะ RANDOM ชัดเจน = มีแววจริง · n < 15 = ตัวอย่างน้อย อย่าเชื่อมาก
