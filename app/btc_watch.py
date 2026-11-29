@@ -121,8 +121,9 @@ def http_json(url: str, params: Optional[dict[str, Any]] = None, retries: int = 
     raise last
 
 
-def klines(tf: str, limit: int = 1500, start_ms: Optional[int] = None) -> pd.DataFrame:
-    market = TF[tf][0]
+def klines(tf: str, limit: int = 1500, start_ms: Optional[int] = None, symbol: str = SYMBOL,
+           market: Optional[str] = None) -> pd.DataFrame:
+    market = market or TF[tf][0]
     override = os.getenv("BINANCE_DATA_URL", "").rstrip("/")
     if override:      # e.g. https://data-api.binance.vision (spot data, reachable from US cloud runners)
         base, path, cap = override, "/api/v3/klines", 1000
@@ -132,10 +133,10 @@ def klines(tf: str, limit: int = 1500, start_ms: Optional[int] = None) -> pd.Dat
                            else ("https://api.binance.com", "/api/v3/klines", 1000))
     rows: list[list[Any]] = []
     if start_ms is None:
-        rows = http_json(base + path, {"symbol": SYMBOL, "interval": tf, "limit": min(limit, cap)})
+        rows = http_json(base + path, {"symbol": symbol, "interval": tf, "limit": min(limit, cap)})
     else:
         while True:
-            batch = http_json(base + path, {"symbol": SYMBOL, "interval": tf, "limit": cap, "startTime": start_ms})
+            batch = http_json(base + path, {"symbol": symbol, "interval": tf, "limit": cap, "startTime": start_ms})
             if not batch:
                 break
             rows += batch
@@ -228,7 +229,7 @@ def sig_key(tf: str, s: Any) -> str:
     return f"{tf}|{s.side}|{s.mode}|{s.p2}"
 
 
-def size_hint(env: dict[str, str], entry: float, stop: float) -> str:
+def size_hint(env: dict[str, str], entry: float, stop: float, unit: str = "BTC") -> str:
     cap = float(env.get("BTC_CAPITAL_USDT", 1000))
     risk_pct = float(env.get("BTC_RISK_PCT", 1.0))
     max_lev = float(env.get("BTC_MAX_LEVERAGE", 3))
@@ -239,7 +240,7 @@ def size_hint(env: dict[str, str], entry: float, stop: float) -> str:
     if notional > cap * max_lev:
         notional, qty = cap * max_lev, cap * max_lev / entry
         note = f" (จำกัดที่ x{max_lev:g} → เสี่ยงจริง {qty * dist / cap * 100:.2f}%)"
-    return (f"ขนาดแนะนำ: {qty:.4f} BTC ≈ {notional:,.0f} USDT · ใช้ leverage ≈ x{notional / cap:.1f}{note}\n"
+    return (f"ขนาดแนะนำ: {qty:.4f} {unit} ≈ {notional:,.0f} USDT · ใช้ leverage ≈ x{notional / cap:.1f}{note}\n"
             f"ถ้าโดน SL ขาดทุน ≈ {qty * dist:,.0f} USDT ({risk_pct:g}% ของทุน {cap:,.0f})")
 
 

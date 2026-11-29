@@ -9,6 +9,10 @@ on:
         description: "Also send the weekly chart + analysis now"
         type: boolean
         default: true
+      research:
+        description: "Run the gold research back-test (writes data/research_gold.txt)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write               # to save the watcher state back to the repo
@@ -44,6 +48,26 @@ jobs:
           BTC_RISK_PCT: ${{ vars.BTC_RISK_PCT || '1' }}
           BTC_MAX_LEVERAGE: ${{ vars.BTC_MAX_LEVERAGE || '3' }}
         run: python -m app.btc_watch --once
+
+      - name: Scan GOLD and send alerts
+        if: always()
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BINANCE_DATA_URL: https://data-api.binance.vision
+          BTC_CAPITAL_USDT: ${{ vars.BTC_CAPITAL_USDT || '1000' }}
+          BTC_RISK_PCT: ${{ vars.BTC_RISK_PCT || '1' }}
+          BTC_MAX_LEVERAGE: ${{ vars.BTC_MAX_LEVERAGE || '3' }}
+        run: python -m app.gold_watch --once
+
+      - name: Gold research back-test (manual runs only, when asked)
+        if: github.event_name == 'workflow_dispatch' && inputs.research
+        continue-on-error: true
+        env:
+          BINANCE_DATA_URL: https://data-api.binance.vision
+        run: python -m app.research_gold
 
       - name: Send weekly analysis now (manual runs only, when asked)
         if: github.event_name == 'workflow_dispatch' && inputs.analysis
