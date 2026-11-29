@@ -2448,7 +2448,28 @@
    1000.0
   ]
  ],
- "log": [],
+ "log": [
+  {
+   "t": "2026-11-17 05:02",
+   "kind": "filter",
+   "text": "#1 4h LONG third @ 65,057 SL 61,381 · RSI 16.7->22.1 (retro-tagged: weekly FAILED_BREAKOUT)"
+  },
+  {
+   "t": "2026-11-20 00:10",
+   "kind": "close",
+   "text": "#1 4h LONG -1.00R (filtered)"
+  },
+  {
+   "t": "2026-11-20 07:05",
+   "kind": "trend",
+   "text": "weekly trend filter switched on · bias ขาลง"
+  },
+  {
+   "t": "2026-11-23 00:07",
+   "kind": "weekly",
+   "text": "weekly report sent · FAILED_BREAKOUT · close 61,271"
+  }
+ ],
  "events": [
   {
    "type": "NFP",
