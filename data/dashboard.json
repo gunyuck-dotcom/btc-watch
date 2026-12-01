@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01 12:18",
- "last_run": "2026-12-01 12:18",
+ "generated_at": "2026-12-01 15:18",
+ "last_run": "2026-12-01 15:18",
  "capital": 1000.0,
  "risk_pct": 1.0,
  "max_lev": 3.0,
@@ -779,7 +779,7 @@
    ],
    "started": "2026-11-16",
    "day": 15,
-   "scans": 35,
+   "scans": 36,
    "seen": 27,
    "open": 0,
    "stats": {
@@ -1942,7 +1942,7 @@
    ],
    "started": "2026-11-29",
    "day": 2,
-   "scans": 34,
+   "scans": 35,
    "seen": 25,
    "open": 0,
    "stats": {
