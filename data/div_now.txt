@@ -1,18 +1,22 @@
-Divergence check BTCUSDT · 2026-12-03 09:04 UTC (live candle included)
+Divergence check BTCUSDT · 2026-12-03 09:05 UTC (live candle included)
 
-[4H] price 31,221 · RSI 38.1 · bar opened 04-10 20:00 UTC · pivot k=3
-  BULL: ✅ FORMING (price lower low, RSI higher low) · not confirmed until the pivot holds k bars
-      anchor 04-08 20:00 low 31,658 RSI 33.8  →  now 04-10 20:00 low 31,065 RSI 38.1
-      vs extreme-RSI anchor 04-05 00:00 low 31,595 RSI 22.8: price lower & RSI higher → divergence vs that swing
+[4H] price 55,807 · RSI 28.3 · bar opened 12-03 08:00 UTC · pivot k=3
+  BULL: ❌ no: price lower AND RSI lower (momentum still weak)
+      anchor 11-25 12:00 low 57,300 RSI 34.2  →  now 12-03 08:00 low 55,690 RSI 28.3
+      vs extreme-RSI anchor 11-15 00:00 low 62,006 RSI 22.1: price lower & RSI higher → divergence vs that swing
   BEAR: no swing high with RSI >= 65 in the last 120 bars → no divergence setup
 
-[1D] price 36,063 · RSI 25.8 · bar opened 04-10 20:00 UTC · pivot k=2
-  BULL: ✅ FORMING (price lower low, RSI higher low) · not confirmed until the pivot holds k bars
-      anchor 04-10 08:00 low 36,092 RSI 22.5  →  now 04-10 20:00 low 35,883 RSI 25.8
-  BEAR: no swing high with RSI >= 65 in the last 120 bars → no divergence setup
+[1D] price 55,814 · RSI 21.4 · bar opened 12-03 00:00 UTC · pivot k=2
+  BULL: ❌ no: price lower AND RSI lower (momentum still weak)
+      anchor 11-25 00:00 low 57,300 RSI 24.6  →  now 12-03 00:00 low 55,690 RSI 21.4
+      vs extreme-RSI anchor 11-21 00:00 low 55,130 RSI 22.5: no divergence vs that swing
+  BEAR: ⏳ not yet: price has not broken the anchor high 86,999
+      anchor 10-05 00:00 high 86,999 RSI 68.7  →  now 12-01 00:00 high 61,500 RSI 28.4
+      vs extreme-RSI anchor 08-21 00:00 high 79,500 RSI 85.9: no divergence vs that swing
 
-[1W] price 29,285 · RSI 41.1 · bar opened 04-10 20:00 UTC · pivot k=2
+[1W] price 55,817 · RSI 31.4 · bar opened 11-30 00:00 UTC · pivot k=2
   BULL: ✅ FORMING (price lower low, RSI higher low) · not confirmed until the pivot holds k bars
-      anchor 04-08 00:00 low 29,066 RSI 34.6  →  now 04-10 16:00 low 28,807 RSI 35.8
-      vs extreme-RSI anchor 04-02 08:00 low 29,972 RSI 29.1: price lower & RSI higher → divergence vs that swing
-  BEAR: no swing high with RSI >= 65 in the last 70 bars → no divergence setup
+      anchor 06-29 00:00 low 57,800 RSI 32.9  →  now 11-16 00:00 low 55,130 RSI 35.4
+      vs extreme-RSI anchor 02-23 00:00 low 62,510 RSI 26.8: price lower & RSI higher → divergence vs that swing
+  BEAR: ⏳ not yet: price has not broken the anchor high 124,474
+      anchor 08-11 00:00 high 124,474 RSI 66.0  →  now 11-16 00:00 high 65,696 RSI 35.4
