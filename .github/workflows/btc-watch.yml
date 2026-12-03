@@ -9,6 +9,10 @@ on:
         description: "Also send the weekly chart + analysis now"
         type: boolean
         default: true
+      divcheck:
+        description: "Check forming RSI divergences now (writes data/div_now.txt)"
+        type: boolean
+        default: false
       research:
         description: "Run the gold research back-test (writes data/research_gold.txt)"
         type: boolean
@@ -68,6 +72,13 @@ jobs:
         env:
           BINANCE_DATA_URL: https://data-api.binance.vision
         run: python -m app.research_gold
+
+      - name: Divergence check (manual runs only, when asked)
+        if: github.event_name == 'workflow_dispatch' && inputs.divcheck
+        continue-on-error: true
+        env:
+          BINANCE_DATA_URL: https://data-api.binance.vision
+        run: python -m app.div_now BTCUSDT
 
       - name: Send weekly analysis now (manual runs only, when asked)
         if: github.event_name == 'workflow_dispatch' && inputs.analysis
