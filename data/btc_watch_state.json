@@ -61,12 +61,12 @@
  ],
  "last_weekly": "2026-W49",
  "final_sent": false,
- "last_run": "2026-12-04T14:25:50.731945+00:00",
+ "last_run": "2026-12-04T16:09:01.765708+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "FAILED_BREAKOUT"
  },
- "scans": 69,
+ "scans": 70,
  "log": [
   {
    "t": "2026-11-17 05:02",
