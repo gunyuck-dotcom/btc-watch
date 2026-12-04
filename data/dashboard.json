@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-04 12:12",
- "last_run": "2026-12-04 12:11",
+ "generated_at": "2026-12-04 14:25",
+ "last_run": "2026-12-04 14:25",
  "capital": 1000.0,
  "risk_pct": 1.0,
  "max_lev": 3.0,
@@ -779,7 +779,7 @@
    ],
    "started": "2026-11-16",
    "day": 18,
-   "scans": 68,
+   "scans": 69,
    "seen": 28,
    "open": 0,
    "stats": {
@@ -1942,7 +1942,7 @@
    ],
    "started": "2026-11-29",
    "day": 5,
-   "scans": 67,
+   "scans": 68,
    "seen": 25,
    "open": 0,
    "stats": {
@@ -2354,11 +2354,6 @@
   }
  ],
  "events": [
-  {
-   "type": "NFP",
-   "at": "04 Dec 20:30",
-   "note": "Employment Situation (Nov 2026)"
-  },
   {
    "type": "FOMC",
    "at": "10 Dec 02:00",
