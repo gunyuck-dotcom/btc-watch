@@ -407,10 +407,40 @@ def run_once() -> None:
         notify(env, "BTC divergence watch started",
                f"เริ่มเฝ้า BTCUSDT (4H / 1D / 1W) แล้ว · วิจัย {STUDY_DAYS} วันถึง {(now + timedelta(days=STUDY_DAYS)):%d %b %Y}\n"
                f"ระบบจะแจ้งเมื่อเกิด Divergence ใหม่ และสรุปทุกวันจันทร์", tags="rocket")
+    try:
+        cutter_alerts(env, st, now)
+    except Exception as e:
+        log.error("cutter check failed: %s", e)
     st["last_run"] = now.isoformat()
     save_state(st)
     write_csv(st)
     log.info("run ok: %d new alerts, %d trades", new_alerts, len(st["trades"]))
+
+
+def cutter_alerts(env: dict[str, str], st: dict[str, Any], now: datetime) -> None:
+    """Hourly: Cutter checklist on CLOSED weeks + live price vs the Fibo 78.6% zone (35-41k).
+    Pushes: zone entry (at most every 14 days) · zone + weekly bullish div (once a week, high) · 4/4 (once a week, high)."""
+    from .cutter import evaluate, lines
+    from .div_now import live
+    wv = live(SYMBOL, "1w", 1000)
+    price = float(wv["close"].iloc[-1])
+    ev = evaluate(wv, price, closed_only=True)
+    week = now.strftime("%G-W%V")
+    st["cutter"] = {"at": now.isoformat()[:16], "passed": ev["passed"], "in_zone": ev["in_zone"], "price": price,
+                    "items": {i["key"]: i["ok"] for i in ev["items"]}}
+    body = "\n".join(lines(ev)) + "\nไม่ใช่คำแนะนำการลงทุน"
+    if ev["in_zone"] and ev["div_ok"] and st.get("cutter_conf_week") != week:
+        notify(env, "BTC CONFLUENCE: Fibo 78.6% + weekly bullish div", "⭐ " + body, priority="urgent", tags="star")
+        st["cutter_conf_week"] = week
+        jlog(st, "enter", f"Cutter confluence: price {price:,.0f} in 78.6% zone + weekly bullish div ({ev['passed']}/4)")
+    elif ev["in_zone"] and now.isoformat() > st.get("cutter_zone_next", ""):
+        notify(env, "BTC reached the Fibo 78.6% zone", "📍 " + body, priority="high", tags="round_pushpin")
+        st["cutter_zone_next"] = (now + timedelta(days=14)).isoformat()
+        jlog(st, "trend", f"price {price:,.0f} entered 78.6% zone · checklist {ev['passed']}/4")
+    if ev["passed"] == 4 and st.get("cutter_4_week") != week:
+        notify(env, "BTC Cutter checklist 4/4", "✅ " + body, priority="urgent", tags="white_check_mark")
+        st["cutter_4_week"] = week
+        jlog(st, "enter", f"Cutter checklist 4/4 at {price:,.0f}")
 
 
 def send_weekly_analysis(env: dict[str, str], weekly_df: Optional[pd.DataFrame] = None) -> str:
@@ -420,6 +450,15 @@ def send_weekly_analysis(env: dict[str, str], weekly_df: Optional[pd.DataFrame] 
     x = analyse(df[["open", "high", "low", "close"]], capital=float(env.get("BTC_CAPITAL_USDT", 1000)),
                 risk_pct=float(env.get("BTC_RISK_PCT", 1.0)))
     title, body = format_report(x, upcoming_events())
+    try:                                        # Cutter checklist on the weeks that have CLOSED
+        from .cutter import evaluate, lines
+        from .div_now import live
+        wv = live(SYMBOL, "1w", 1000)
+        ev = evaluate(wv, float(wv["close"].iloc[-1]), closed_only=True)
+        body += "\n\n" + "\n".join(lines(ev))
+        title += f" - Cutter {ev['passed']}/4"
+    except Exception as e:
+        log.error("cutter checklist failed: %s", e)
     (DATA / "btc_weekly_analysis.txt").write_text(body, encoding="utf-8")
     try:                                        # chart first, so the text lands on top in the phone feed
         from .btc_chart import render

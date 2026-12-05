@@ -185,6 +185,16 @@ def build(btc_w: pd.DataFrame, btc_h4: pd.DataFrame, gold_w: Optional[pd.DataFra
     risk = float(env.get("BTC_RISK_PCT", 1.0))
     now = datetime.now(timezone.utc)
     assets = {"btc": build_btc(btc_w, btc_h4, cap, risk)}
+    try:                                   # Cutter checklist on live weekly data (incl. the forming week)
+        from .cutter import evaluate
+        from .div_now import live
+        wv = live("BTCUSDT", "1w", 1000)
+        ev = evaluate(wv, float(assets["btc"]["price"]), closed_only=False)
+        assets["btc"]["cutter"] = {"items": ev["items"], "passed": ev["passed"], "fib786": round(ev["fib786"]),
+                                   "zone": list(ev["zone"]), "in_zone": ev["in_zone"], "dist": round(ev["dist_fib"], 1),
+                                   "div_ok": ev["div_ok"], "live": ev["live"]}
+    except Exception as e:
+        print("cutter checklist failed:", e)
     if gold_w is not None and gold_h4 is not None:
         try:
             assets["gold"] = build_gold(gold_w, gold_h4, cap, risk)

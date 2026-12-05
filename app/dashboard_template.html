@@ -83,6 +83,13 @@ h1{margin:0 0 2px;font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800
 .levels span{font-size:12.5px;padding:5px 10px;border-radius:9px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
 .levels b{font-weight:700;margin-left:6px}
 .rule{color:var(--mute);font-size:12.5px;margin:10px 0 0}
+.ck{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.ck:empty{display:none}
+.ck .row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 8px;padding:5px 0;font-size:13.5px;border-bottom:1px dashed var(--line)}
+.ck .row small{grid-column:2;color:var(--mute);font-size:12.3px}
+.zbar{position:relative;height:8px;border-radius:9px;background:rgba(255,255,255,.08);margin:12px 0 6px}
+.zbar i{position:absolute;top:0;bottom:0;border-radius:9px;background:rgba(251,191,36,.45)}
+.zbar b{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#c4b5fd}
 .plans{display:flex;flex-direction:column;gap:16px}
 .plan .row{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .plan .row span:first-child{color:var(--mute)}
@@ -158,6 +165,7 @@ th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
      <div class="fig" id="chart"><svg id="cs"></svg><div class="tip" id="tip"></div></div>
      <div class="levels" id="levels"></div>
      <p class="rule" id="rule"></p>
+     <div class="ck" id="cutter"></div>
     </div>
     <div class="plans"><div class="card plan" id="pl"></div><div class="card plan" id="ps"></div></div>
    </div>
@@ -255,9 +263,17 @@ function renderAsset(){
  $('levels').innerHTML=(a.levels||[]).map(([l,v])=>`<span>${esc(l)}<b>${typeof v==='number'?fmt(v,a.nd):esc(v)}</b></span>`).join('')
   +(a.div?`<span>Divergence ล่าสุด<b style="color:${a.div.side==='BULL'?'#34d399':'#fb7185'}">${a.div.side==='BULL'?'Bullish':'Bearish'} · ${esc(a.div_age)} สัปดาห์ก่อน</b></span>`:'<span>Divergence<b>ไม่มีใน 400 วัน</b></span>');
  $('rule').textContent='ตัวกรอง: '+(a.filter_rule||'')+(a.pending?' · ตัวเฝ้าทองจะเริ่มบันทึกในรอบสแกนถัดไป':'');
+ cutter(a);
  plan($('pl'),a.long,'LONG plan','#34d399',a);plan($('ps'),a.short,'SHORT plan','#fb7185',a);
  drawChart();
 }
+function cutter(a){const el=$('cutter'),c=a.cutter;if(!c){el.innerHTML='';return}
+ const lo=30000,hi=60000,pos=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
+ const msg=c.in_zone?(c.div_ok?'⭐ ครบ: โซน 78.6% + Bullish Div':'⏳ ถึงโซนแล้ว แต่ยังไม่มี Div = ยังไม่เล่น'):`ราคาห่างเส้น 78.6% อยู่ ${c.dist>0?'+':''}${c.dist}%`;
+ el.innerHTML=`<div class="h"><h3>เช็กลิสต์ Cutter · ผ่าน ${c.passed}/4</h3><small>${c.live?'รวมแท่งที่ยังไม่ปิด':'แท่งที่ปิดแล้ว'}</small></div>`
+ +c.items.map(i=>`<div class="row"><span>${i.ok?'✅':'❌'}</span><span>${esc(i.label)}</span><small>${esc(i.detail)}</small></div>`).join('')
+ +`<div class="zbar"><i style="left:${pos(c.zone[0])}%;width:${pos(c.zone[1])-pos(c.zone[0])}%"></i><b style="left:calc(${pos(a.price)}% - 2px)"></b></div>
+ <small style="color:var(--mute);font-size:12.3px">โซน Fibo 78.6% ${fmt(c.zone[0])}–${fmt(c.zone[1])} (เส้น ${fmt(c.fib786)}) · แถบ 30k–60k · ${esc(msg)}</small>`}
 function plan(el,p,title,col,a){if(!p||p.lo==null){el.innerHTML='';return}
  el.innerHTML=`<div class="h"><h3 style="color:${col}">${title}</h3><small>SL ${p.sl_pct!=null?p.sl_pct.toFixed(1):'—'}%</small></div>
  <div class="row"><span>Entry</span><span>${fmt(p.lo,a.nd)} – ${fmt(p.hi,a.nd)}</span></div>
