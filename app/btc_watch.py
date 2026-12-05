@@ -425,11 +425,14 @@ def cutter_alerts(env: dict[str, str], st: dict[str, Any], now: datetime) -> Non
     wv = live(SYMBOL, "1w", 1000)
     price = float(wv["close"].iloc[-1])
     ev = evaluate(wv, price, closed_only=True)
+    lv = evaluate(wv, price, closed_only=False)          # the live week can break a divergence before it closes
+    div_valid = ev["div_ok"] and lv["div_ok"]
     week = now.strftime("%G-W%V")
-    st["cutter"] = {"at": now.isoformat()[:16], "passed": ev["passed"], "in_zone": ev["in_zone"], "price": price,
-                    "items": {i["key"]: i["ok"] for i in ev["items"]}}
-    body = "\n".join(lines(ev)) + "\nไม่ใช่คำแนะนำการลงทุน"
-    if ev["in_zone"] and ev["div_ok"] and st.get("cutter_conf_week") != week:
+    st["cutter"] = {"at": now.isoformat()[:16], "passed_closed": ev["passed"], "passed_live": lv["passed"],
+                    "div_valid": div_valid, "in_zone": ev["in_zone"], "price": price,
+                    "items_live": {i["key"]: i["ok"] for i in lv["items"]}}
+    body = "\n".join(lines(lv)) + "\nยืนยันจริงเมื่อแท่ง Weekly ปิด (จันทร์ 07:00) · ไม่ใช่คำแนะนำการลงทุน"
+    if ev["in_zone"] and div_valid and st.get("cutter_conf_week") != week:
         notify(env, "BTC CONFLUENCE: Fibo 78.6% + weekly bullish div", "⭐ " + body, priority="urgent", tags="star")
         st["cutter_conf_week"] = week
         jlog(st, "enter", f"Cutter confluence: price {price:,.0f} in 78.6% zone + weekly bullish div ({ev['passed']}/4)")
@@ -437,7 +440,7 @@ def cutter_alerts(env: dict[str, str], st: dict[str, Any], now: datetime) -> Non
         notify(env, "BTC reached the Fibo 78.6% zone", "📍 " + body, priority="high", tags="round_pushpin")
         st["cutter_zone_next"] = (now + timedelta(days=14)).isoformat()
         jlog(st, "trend", f"price {price:,.0f} entered 78.6% zone · checklist {ev['passed']}/4")
-    if ev["passed"] == 4 and st.get("cutter_4_week") != week:
+    if ev["passed"] == 4 and div_valid and st.get("cutter_4_week") != week:
         notify(env, "BTC Cutter checklist 4/4", "✅ " + body, priority="urgent", tags="white_check_mark")
         st["cutter_4_week"] = week
         jlog(st, "enter", f"Cutter checklist 4/4 at {price:,.0f}")
