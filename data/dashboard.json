@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05 16:55",
- "last_run": "2026-12-05 16:55",
+ "generated_at": "2026-12-05 17:53",
+ "last_run": "2026-12-05 17:52",
  "capital": 1000.0,
  "risk_pct": 1.0,
  "max_lev": 3.0,
@@ -779,7 +779,7 @@
    ],
    "started": "2026-11-16",
    "day": 19,
-   "scans": 91,
+   "scans": 92,
    "seen": 28,
    "open": 0,
    "stats": {
@@ -1174,13 +1174,13 @@
       "key": "volume",
       "label": "Volume ขึ้นชัด (≥ 2× ค่ากลาง 52 สัปดาห์)",
       "ok": true,
-      "detail": "4.7× (528,148 vs 112,310 BTC) · ประมาณเต็มสัปดาห์"
+      "detail": "4.7× (531,359 vs 112,310 BTC) · ประมาณเต็มสัปดาห์"
      },
      {
       "key": "div",
       "label": "RSI Weekly แรงซื้อสะสม (Bullish Div)",
       "ok": false,
-      "detail": "จุดเทียบ 2026-02-23 โลว์ 62,510 RSI 26.8 → ล่าสุด 40,833 RSI 24.7"
+      "detail": "จุดเทียบ 2026-02-23 โลว์ 62,510 RSI 26.8 → ล่าสุด 40,833 RSI 25.4"
      },
      {
       "key": "structure",
@@ -1192,7 +1192,7 @@
       "key": "oversold",
       "label": "RSI Weekly Oversold (< 30)",
       "ok": true,
-      "detail": "RSI 24.7"
+      "detail": "RSI 25.4"
      }
     ],
     "passed": 2,
@@ -1980,7 +1980,7 @@
    ],
    "started": "2026-11-29",
    "day": 6,
-   "scans": 90,
+   "scans": 91,
    "seen": 25,
    "open": 0,
    "stats": {
