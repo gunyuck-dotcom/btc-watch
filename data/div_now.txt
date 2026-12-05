@@ -1,27 +1,29 @@
-Divergence check BTCUSDT · 2026-12-05 04:38 UTC (live candle included)
+Divergence check BTCUSDT · 2026-12-05 04:39 UTC (live candle included)
 
-[4H] price 14,440 · RSI 46.3 · bar opened 12-05 00:00 UTC · pivot k=3
-  BULL: ⏳ not yet: price has not broken the anchor low 12,929
-      anchor 08-29 00:00 low 12,929 RSI 33.0  →  now 12-05 00:00 low 14,007 RSI 46.3
-      vs extreme-RSI anchor 05-02 00:00 low 12,738 RSI 18.3: no divergence vs that swing
+[4H] price 44,650 · RSI 22.4 · bar opened 12-05 04:00 UTC · pivot k=3
+  BULL: ✅ FORMING (price lower low, RSI higher low) · not confirmed until the pivot holds k bars
+      anchor 12-03 12:00 low 50,855 RSI 20.6  →  now 12-04 20:00 low 42,000 RSI 21.6
+      vs extreme-RSI anchor 11-21 04:00 low 55,130 RSI 28.6: no divergence vs that swing
   BEAR: no swing high with RSI >= 65 in the last 120 bars → no divergence setup
 
-[1D] price 87,318 · RSI 78.0 · bar opened 12-05 00:00 UTC · pivot k=2
-  BULL: ⏳ not yet: price has not broken the anchor low 62,413
-      anchor 08-08 00:00 low 62,413 RSI 32.5  →  now 11-21 00:00 low 81,791 RSI 74.9
-      vs extreme-RSI anchor 04-26 00:00 low 53,974 RSI 27.8: no divergence vs that swing
-  BEAR: ❌ no: price lower AND RSI lower (momentum still weak)
-      anchor 12-13 00:00 high 79,428 RSI 68.9  →  now 12-05 00:00 high 89,937 RSI 78.0
+[1D] price 44,644 · RSI 12.1 · bar opened 12-05 00:00 UTC · pivot k=2
+  BULL: ❌ no: price lower AND RSI lower (momentum still weak)
+      anchor 11-25 00:00 low 57,300 RSI 24.6  →  now 12-04 00:00 low 42,000 RSI 12.6
+      vs extreme-RSI anchor 11-21 00:00 low 55,130 RSI 22.5: no divergence vs that swing
+  BEAR: ⏳ not yet: price has not broken the anchor high 86,999
+      anchor 10-05 00:00 high 86,999 RSI 68.7  →  now 12-03 00:00 high 59,640 RSI 18.0
+      vs extreme-RSI anchor 08-21 00:00 high 79,500 RSI 85.9: no divergence vs that swing
 
-[1W] price 46,052 · RSI 43.8 · bar opened 12-05 00:00 UTC · pivot k=2
-  BULL: ⏳ not yet: price has not broken the anchor low 43,243
-      anchor 05-02 00:00 low 43,243 RSI 33.3  →  now 11-28 00:00 low 44,307 RSI 42.6
-      vs extreme-RSI anchor 10-04 00:00 low 50,513 RSI 26.8: price lower & RSI higher → divergence vs that swing
-  BEAR: no swing high with RSI >= 65 in the last 70 bars → no divergence setup
+[1W] price 44,638 · RSI 25.5 · bar opened 11-30 00:00 UTC · pivot k=2
+  BULL: ❌ no: price lower AND RSI lower (momentum still weak)
+      anchor 06-29 00:00 low 57,800 RSI 32.9  →  now 11-30 00:00 low 42,000 RSI 25.5
+      vs extreme-RSI anchor 02-23 00:00 low 62,510 RSI 26.8: no divergence vs that swing
+  BEAR: ⏳ not yet: price has not broken the anchor high 124,474
+      anchor 08-11 00:00 high 124,474 RSI 66.0  →  now 11-16 00:00 high 65,696 RSI 35.4
 
 [CUTTER CHECKLIST · weekly]
-  ✅ 1) Volume ชัดเจน: สัปดาห์นี้ (ประมาณเต็มสัปดาห์) 3,807,666 BTC = 18.9× ค่ากลาง 52 สัปดาห์ (201,436) · ต้อง ≥ 2× · สูงสุดในข้อมูล 299,535 (2025-05-17)
-  ❌ 2) RSI แรงซื้อสะสม (Bullish Div): anchor 2025-08-23 low 37,205 RSI 22.6 → now low 43,542 RSI 47.1
-  ❌ 3) โครงสร้างกลับตัว: ต้องมีแท่ง Weekly ปิดเหนือยอดล่าสุดที่ต่ำลง · last lower-high 2026-09-05 50,516 · newest low 2026-10-31 39,477
-  ❌ 4) RSI Weekly Oversold (< 30): ตอนนี้ 51.0
-  ผ่าน 1/4 · แท่ง Weekly นี้ยังไม่ปิด (ปิดจันทร์ 07:00 เวลาไทย)
+  ✅ 1) Volume ชัดเจน: สัปดาห์นี้ (ประมาณเต็มสัปดาห์) 474,537 BTC = 4.2× ค่ากลาง 52 สัปดาห์ (112,310) · ต้อง ≥ 2× · สูงสุดในข้อมูล 3,775,889 (2023-03-13)
+  ❌ 2) RSI แรงซื้อสะสม (Bullish Div): anchor 2026-02-23 low 62,510 RSI 26.8 → now low 42,000 RSI 25.5
+  ❌ 3) โครงสร้างกลับตัว: ต้องมีแท่ง Weekly ปิดเหนือยอดล่าสุดที่ต่ำลง · last lower-high 2026-09-21 87,396 · newest low 2026-11-30 42,000
+  ✅ 4) RSI Weekly Oversold (< 30): ตอนนี้ 25.5
+  ผ่าน 2/4 · แท่ง Weekly นี้ยังไม่ปิด (ปิดจันทร์ 07:00 เวลาไทย)
