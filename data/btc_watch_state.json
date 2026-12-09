@@ -69,12 +69,12 @@
  ],
  "last_weekly": "2026-W50",
  "final_sent": false,
- "last_run": "2026-12-09T20:32:43.882339+00:00",
+ "last_run": "2026-12-09T22:18:14.490957+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "BREAKDOWN"
  },
- "scans": 156,
+ "scans": 157,
  "log": [
   {
    "t": "2026-11-17 05:02",
@@ -113,12 +113,12 @@
   }
  ],
  "cutter": {
-  "at": "2026-12-09T20:32",
+  "at": "2026-12-09T22:18",
   "passed_closed": 2,
   "passed_live": 1,
   "div_valid": false,
   "in_zone": false,
-  "price": 49742.08,
+  "price": 50171.62,
   "items_live": {
    "volume": true,
    "div": false,
