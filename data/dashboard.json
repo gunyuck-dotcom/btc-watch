@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-09 17:36",
- "last_run": "2026-12-09 17:36",
+ "generated_at": "2026-12-09 19:06",
+ "last_run": "2026-12-09 19:06",
  "capital": 1000.0,
  "risk_pct": 1.0,
  "max_lev": 3.0,
@@ -779,7 +779,7 @@
    ],
    "started": "2026-11-16",
    "day": 23,
-   "scans": 154,
+   "scans": 155,
    "seen": 34,
    "open": 0,
    "stats": {
@@ -1166,7 +1166,7 @@
       "key": "volume",
       "label": "Volume ขึ้นชัด (≥ 2× ค่ากลาง 52 สัปดาห์)",
       "ok": true,
-      "detail": "2.3× (260,519 vs 112,310 BTC) · ประมาณเต็มสัปดาห์"
+      "detail": "2.3× (261,375 vs 112,310 BTC) · ประมาณเต็มสัปดาห์"
      },
      {
       "key": "div",
@@ -1184,7 +1184,7 @@
       "key": "oversold",
       "label": "RSI Weekly Oversold (< 30)",
       "ok": false,
-      "detail": "RSI 31.6"
+      "detail": "RSI 30.5"
      }
     ],
     "passed": 1,
@@ -1972,7 +1972,7 @@
    ],
    "started": "2026-11-29",
    "day": 10,
-   "scans": 153,
+   "scans": 154,
    "seen": 25,
    "open": 0,
    "stats": {
@@ -2402,11 +2402,6 @@
   }
  ],
  "events": [
-  {
-   "type": "FOMC",
-   "at": "10 Dec 02:00",
-   "note": "FOMC decision + SEP + press conf"
-  },
   {
    "type": "CPI",
    "at": "10 Dec 20:30",
