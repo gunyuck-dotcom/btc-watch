@@ -4,6 +4,7 @@
   "1d|BEAR|break|2024-04-08 00:00",
   "1d|BEAR|immediate|2024-04-08 00:00",
   "1d|BEAR|third|2024-04-08 00:00",
+  "1d|BULL|immediate|2024-04-19 00:00",
   "1w|BEAR|break|2021-04-12 00:00",
   "1w|BEAR|immediate|2021-02-15 00:00",
   "1w|BEAR|immediate|2021-04-12 00:00",
@@ -69,12 +70,12 @@
  ],
  "last_weekly": "2026-W50",
  "final_sent": false,
- "last_run": "2026-12-11T23:15:16.063332+00:00",
+ "last_run": "2026-12-12T01:40:11.696715+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "BREAKDOWN"
  },
- "scans": 181,
+ "scans": 182,
  "log": [
   {
    "t": "2026-11-17 05:02",
@@ -113,12 +114,12 @@
   }
  ],
  "cutter": {
-  "at": "2026-12-11T23:15",
+  "at": "2026-12-12T01:40",
   "passed_closed": 2,
   "passed_live": 2,
   "div_valid": false,
   "in_zone": false,
-  "price": 46871.75,
+  "price": 47398.79,
   "items_live": {
    "volume": true,
    "div": false,
