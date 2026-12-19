@@ -1,16 +1,15 @@
 {
- "generated_at": "2026-12-19 04:59",
- "last_run": "2026-12-19 04:59",
+ "generated_at": "2026-12-19 10:42",
+ "last_run": "2026-12-19 10:42",
  "capital": 1000.0,
  "risk_pct": 1.0,
  "max_lev": 3.0,
  "study_days": 90,
  "assets": {
   "btc": {
-   "price": 46935.0,
-   "chg24": 4.9,
+   "price": 47245.0,
+   "chg24": 5.38,
    "spark": [
-    47491.0,
     47668.0,
     48098.0,
     47782.0,
@@ -51,7 +50,8 @@
     45371.0,
     45782.0,
     45742.0,
-    46935.0
+    46935.0,
+    47245.0
    ],
    "candles": [
     [
@@ -779,7 +779,7 @@
    ],
    "started": "2026-11-16",
    "day": 33,
-   "scans": 245,
+   "scans": 246,
    "seen": 42,
    "open": 3,
    "stats": {
@@ -1174,7 +1174,7 @@
      "rsi2": 37.6,
      "aligned": false,
      "weekly_state": "BREAKDOWN",
-     "mfe_R": 0.63,
+     "mfe_R": 0.66,
      "asset": "BTC"
     },
     {
@@ -1192,6 +1192,7 @@
      "rsi2": 37.6,
      "aligned": false,
      "weekly_state": "BREAKDOWN",
+     "mfe_R": 0.09,
      "asset": "BTC"
     },
     {
@@ -1209,6 +1210,7 @@
      "rsi2": 37.6,
      "aligned": false,
      "weekly_state": "BREAKDOWN",
+     "mfe_R": 0.09,
      "asset": "BTC"
     }
    ],
@@ -1218,7 +1220,7 @@
       "key": "volume",
       "label": "Volume ขึ้นชัด (≥ 2× ค่ากลาง 52 สัปดาห์)",
       "ok": false,
-      "detail": "2.0× (222,158 vs 113,564 BTC) · ประมาณเต็มสัปดาห์"
+      "detail": "1.9× (216,941 vs 113,564 BTC) · ประมาณเต็มสัปดาห์"
      },
      {
       "key": "div",
@@ -1236,7 +1238,7 @@
       "key": "oversold",
       "label": "RSI Weekly Oversold (< 30)",
       "ok": true,
-      "detail": "RSI 27.5"
+      "detail": "RSI 27.6"
      }
     ],
     "passed": 1,
@@ -1246,16 +1248,15 @@
      41000.0
     ],
     "in_zone": false,
-    "dist": 19.5,
+    "dist": 20.3,
     "div_ok": false,
     "live": true
    }
   },
   "gold": {
-   "price": 3637.5,
-   "chg24": -0.69,
+   "price": 3636.6,
+   "chg24": -0.4,
    "spark": [
-    3709.1,
     3703.5,
     3708.1,
     3709.8,
@@ -1296,7 +1297,8 @@
     3622.0,
     3634.7,
     3634.1,
-    3637.5
+    3637.5,
+    3636.6
    ],
    "candles": [
     [
@@ -2023,8 +2025,8 @@
     37.58
    ],
    "started": "2026-11-29",
-   "day": 19,
-   "scans": 244,
+   "day": 20,
+   "scans": 245,
    "seen": 28,
    "open": 0,
    "stats": {
