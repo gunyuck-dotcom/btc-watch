@@ -32,6 +32,7 @@
   "4h|BEAR|third|2026-08-25 00:00",
   "4h|BEAR|third|2026-08-28 00:00",
   "4h|BULL|break|2026-07-01 00:00",
+  "4h|BULL|break|2026-12-16 16:00",
   "4h|BULL|immediate|2026-06-09 16:00",
   "4h|BULL|immediate|2026-06-23 08:00",
   "4h|BULL|immediate|2026-07-01 00:00",
@@ -40,7 +41,8 @@
   "4h|BULL|third|2026-06-09 16:00",
   "4h|BULL|third|2026-06-23 08:00",
   "4h|BULL|third|2026-07-01 00:00",
-  "4h|BULL|third|2026-11-15 00:00"
+  "4h|BULL|third|2026-11-15 00:00",
+  "4h|BULL|third|2026-12-16 16:00"
  ],
  "trades": [
   {
@@ -82,27 +84,73 @@
    "sl0": 41963.95122212112,
    "sl": 41963.95122212112,
    "risk": 3259.00877787888,
-   "ext": 46493.32,
+   "ext": 47279.22,
    "be": false,
-   "bars": 9,
-   "last_bar": "2026-12-18 16:00",
+   "bars": 11,
+   "last_bar": "2026-12-19 00:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
    "alerted_at": "2026-12-17T10:54:46.421795+00:00",
    "aligned": false,
    "weekly_state": "BREAKDOWN",
-   "mfe_R": 0.39
+   "mfe_R": 0.63
+  },
+  {
+   "id": 3,
+   "tf": "4h",
+   "side": "LONG",
+   "mode": "break",
+   "p1": "2026-12-15 04:00",
+   "p2": "2026-12-16 16:00",
+   "entry_time": "2026-12-19 00:00",
+   "entry": 46934.93,
+   "sl0": 41948.734699833694,
+   "sl": 41948.734699833694,
+   "risk": 4986.195300166306,
+   "ext": 46934.93,
+   "be": false,
+   "bars": 0,
+   "last_bar": "2026-12-19 00:00",
+   "status": "OPEN",
+   "rsi1": 26.4,
+   "rsi2": 37.6,
+   "alerted_at": "2026-12-19T04:59:26.766647+00:00",
+   "aligned": false,
+   "weekly_state": "BREAKDOWN"
+  },
+  {
+   "id": 4,
+   "tf": "4h",
+   "side": "LONG",
+   "mode": "third",
+   "p1": "2026-12-15 04:00",
+   "p2": "2026-12-16 16:00",
+   "entry_time": "2026-12-19 00:00",
+   "entry": 46934.93,
+   "sl0": 41948.734699833694,
+   "sl": 41948.734699833694,
+   "risk": 4986.195300166306,
+   "ext": 46934.93,
+   "be": false,
+   "bars": 0,
+   "last_bar": "2026-12-19 00:00",
+   "status": "OPEN",
+   "rsi1": 26.4,
+   "rsi2": 37.6,
+   "alerted_at": "2026-12-19T04:59:26.766647+00:00",
+   "aligned": false,
+   "weekly_state": "BREAKDOWN"
   }
  ],
  "last_weekly": "2026-W51",
  "final_sent": false,
- "last_run": "2026-12-18T23:38:13.490795+00:00",
+ "last_run": "2026-12-19T04:59:26.766647+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "BREAKDOWN"
  },
- "scans": 244,
+ "scans": 245,
  "log": [
   {
    "t": "2026-11-17 05:02",
@@ -148,15 +196,25 @@
    "t": "2026-12-17 10:54",
    "kind": "filter",
    "text": "#2 4h LONG immediate @ 45,223 blocked: weekly BREAKDOWN"
+  },
+  {
+   "t": "2026-12-19 04:59",
+   "kind": "filter",
+   "text": "#3 4h LONG break @ 46,935 blocked: weekly BREAKDOWN"
+  },
+  {
+   "t": "2026-12-19 04:59",
+   "kind": "filter",
+   "text": "#4 4h LONG third @ 46,935 blocked: weekly BREAKDOWN"
   }
  ],
  "cutter": {
-  "at": "2026-12-18T23:38",
+  "at": "2026-12-19T04:59",
   "passed_closed": 1,
   "passed_live": 1,
   "div_valid": false,
   "in_zone": false,
-  "price": 45846.82,
+  "price": 46929.59,
   "items_live": {
    "volume": false,
    "div": false,
