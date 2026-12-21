@@ -86,8 +86,8 @@
    "risk": 3259.00877787888,
    "ext": 47478.0,
    "be": false,
-   "bars": 21,
-   "last_bar": "2026-12-20 16:00",
+   "bars": 23,
+   "last_bar": "2026-12-21 00:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
@@ -110,8 +110,8 @@
    "risk": 4986.195300166306,
    "ext": 47478.0,
    "be": false,
-   "bars": 10,
-   "last_bar": "2026-12-20 16:00",
+   "bars": 12,
+   "last_bar": "2026-12-21 00:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
@@ -134,8 +134,8 @@
    "risk": 4986.195300166306,
    "ext": 47478.0,
    "be": false,
-   "bars": 10,
-   "last_bar": "2026-12-20 16:00",
+   "bars": 12,
+   "last_bar": "2026-12-21 00:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
@@ -145,14 +145,14 @@
    "mfe_R": 0.11
   }
  ],
- "last_weekly": "2026-W51",
+ "last_weekly": "2026-W52",
  "final_sent": false,
- "last_run": "2026-12-20T23:27:19.554306+00:00",
+ "last_run": "2026-12-21T05:24:28.626524+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "BREAKDOWN"
  },
- "scans": 254,
+ "scans": 255,
  "log": [
   {
    "t": "2026-11-17 05:02",
@@ -208,15 +208,20 @@
    "t": "2026-12-19 04:59",
    "kind": "filter",
    "text": "#4 4h LONG third @ 46,935 blocked: weekly BREAKDOWN"
+  },
+  {
+   "t": "2026-12-21 05:24",
+   "kind": "weekly",
+   "text": "weekly report sent · BREAKDOWN"
   }
  ],
  "cutter": {
-  "at": "2026-12-20T23:27",
+  "at": "2026-12-21T05:24",
   "passed_closed": 1,
   "passed_live": 1,
   "div_valid": false,
   "in_zone": false,
-  "price": 46361.01,
+  "price": 45571.39,
   "items_live": {
    "volume": false,
    "div": false,
