@@ -82,19 +82,19 @@
    "entry_time": "2026-12-17 04:00",
    "entry": 45222.96,
    "sl0": 41963.95122212112,
-   "sl": 41963.95122212112,
+   "sl": 46221.87192102338,
    "risk": 3259.00877787888,
-   "ext": 47478.0,
-   "be": false,
-   "bars": 32,
-   "last_bar": "2026-12-22 12:00",
+   "ext": 49588.0,
+   "be": true,
+   "bars": 34,
+   "last_bar": "2026-12-22 20:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
    "alerted_at": "2026-12-17T10:54:46.421795+00:00",
    "aligned": false,
    "weekly_state": "BREAKDOWN",
-   "mfe_R": 0.69
+   "mfe_R": 1.34
   },
   {
    "id": 3,
@@ -108,17 +108,17 @@
    "sl0": 41948.734699833694,
    "sl": 41948.734699833694,
    "risk": 4986.195300166306,
-   "ext": 47478.0,
+   "ext": 49588.0,
    "be": false,
-   "bars": 21,
-   "last_bar": "2026-12-22 12:00",
+   "bars": 23,
+   "last_bar": "2026-12-22 20:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
    "alerted_at": "2026-12-19T04:59:26.766647+00:00",
    "aligned": false,
    "weekly_state": "BREAKDOWN",
-   "mfe_R": 0.11
+   "mfe_R": 0.53
   },
   {
    "id": 4,
@@ -132,27 +132,27 @@
    "sl0": 41948.734699833694,
    "sl": 41948.734699833694,
    "risk": 4986.195300166306,
-   "ext": 47478.0,
+   "ext": 49588.0,
    "be": false,
-   "bars": 21,
-   "last_bar": "2026-12-22 12:00",
+   "bars": 23,
+   "last_bar": "2026-12-22 20:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
    "alerted_at": "2026-12-19T04:59:26.766647+00:00",
    "aligned": false,
    "weekly_state": "BREAKDOWN",
-   "mfe_R": 0.11
+   "mfe_R": 0.53
   }
  ],
  "last_weekly": "2026-W52",
  "final_sent": false,
- "last_run": "2026-12-22T19:14:06.306129+00:00",
+ "last_run": "2026-12-23T00:25:47.493973+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "BREAKDOWN"
  },
- "scans": 260,
+ "scans": 261,
  "log": [
   {
    "t": "2026-11-17 05:02",
@@ -216,12 +216,12 @@
   }
  ],
  "cutter": {
-  "at": "2026-12-22T19:14",
+  "at": "2026-12-23T00:25",
   "passed_closed": 1,
   "passed_live": 1,
   "div_valid": false,
   "in_zone": false,
-  "price": 45207.38,
+  "price": 47680.69,
   "items_live": {
    "volume": false,
    "div": false,
