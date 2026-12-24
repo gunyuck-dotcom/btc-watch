@@ -1,16 +1,15 @@
 {
- "generated_at": "2026-12-24 17:41",
- "last_run": "2026-12-24 17:41",
+ "generated_at": "2026-12-24 22:47",
+ "last_run": "2026-12-24 22:47",
  "capital": 1000.0,
  "risk_pct": 1.0,
  "max_lev": 3.0,
  "study_days": 90,
  "assets": {
   "btc": {
-   "price": 49370.0,
-   "chg24": 5.77,
+   "price": 48363.0,
+   "chg24": 2.71,
    "spark": [
-    45890.0,
     44843.0,
     44743.0,
     44831.0,
@@ -51,7 +50,8 @@
     47168.0,
     47821.0,
     48318.0,
-    49370.0
+    49370.0,
+    48363.0
    ],
    "candles": [
     [
@@ -779,7 +779,7 @@
    ],
    "started": "2026-11-16",
    "day": 38,
-   "scans": 267,
+   "scans": 268,
    "seen": 42,
    "open": 2,
    "stats": {
@@ -1195,7 +1195,7 @@
      "rsi2": 37.6,
      "aligned": false,
      "weekly_state": "BREAKDOWN",
-     "mfe_R": 0.6,
+     "mfe_R": 0.61,
      "asset": "BTC"
     },
     {
@@ -1213,7 +1213,7 @@
      "rsi2": 37.6,
      "aligned": false,
      "weekly_state": "BREAKDOWN",
-     "mfe_R": 0.6,
+     "mfe_R": 0.61,
      "asset": "BTC"
     }
    ],
@@ -1223,7 +1223,7 @@
       "key": "volume",
       "label": "Volume ขึ้นชัด (≥ 2× ค่ากลาง 52 สัปดาห์)",
       "ok": false,
-      "detail": "1.6× (183,350 vs 113,564 BTC) · ประมาณเต็มสัปดาห์"
+      "detail": "1.6× (186,372 vs 113,564 BTC) · ประมาณเต็มสัปดาห์"
      },
      {
       "key": "div",
@@ -1241,7 +1241,7 @@
       "key": "oversold",
       "label": "RSI Weekly Oversold (< 30)",
       "ok": false,
-      "detail": "RSI 32.1"
+      "detail": "RSI 30.8"
      }
     ],
     "passed": 0,
@@ -1251,16 +1251,15 @@
      41000.0
     ],
     "in_zone": false,
-    "dist": 25.7,
+    "dist": 23.2,
     "div_ok": false,
     "live": true
    }
   },
   "gold": {
-   "price": 3612.4,
-   "chg24": 1.36,
+   "price": 3613.1,
+   "chg24": 0.64,
    "spark": [
-    3696.8,
     3673.4,
     3662.7,
     3651.2,
@@ -1301,7 +1300,8 @@
     3614.3,
     3633.4,
     3618.9,
-    3612.4
+    3612.4,
+    3613.1
    ],
    "candles": [
     [
@@ -2029,7 +2029,7 @@
    ],
    "started": "2026-11-29",
    "day": 25,
-   "scans": 266,
+   "scans": 267,
    "seen": 28,
    "open": 0,
    "stats": {
