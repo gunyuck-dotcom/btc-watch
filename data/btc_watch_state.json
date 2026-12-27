@@ -21,6 +21,7 @@
   "4h|BEAR|immediate|2026-07-05 20:00",
   "4h|BEAR|immediate|2026-07-06 20:00",
   "4h|BEAR|immediate|2026-07-10 12:00",
+  "4h|BEAR|immediate|2026-07-21 12:00",
   "4h|BEAR|immediate|2026-08-25 00:00",
   "4h|BEAR|immediate|2026-08-28 00:00",
   "4h|BEAR|third|2026-06-15 12:00",
@@ -29,6 +30,7 @@
   "4h|BEAR|third|2026-07-05 20:00",
   "4h|BEAR|third|2026-07-06 20:00",
   "4h|BEAR|third|2026-07-10 12:00",
+  "4h|BEAR|third|2026-07-21 12:00",
   "4h|BEAR|third|2026-08-25 00:00",
   "4h|BEAR|third|2026-08-28 00:00",
   "4h|BULL|break|2026-07-01 00:00",
@@ -113,8 +115,8 @@
    "risk": 4986.195300166306,
    "ext": 50704.68,
    "be": false,
-   "bars": 51,
-   "last_bar": "2026-12-27 12:00",
+   "bars": 52,
+   "last_bar": "2026-12-27 16:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
@@ -137,8 +139,8 @@
    "risk": 4986.195300166306,
    "ext": 50704.68,
    "be": false,
-   "bars": 51,
-   "last_bar": "2026-12-27 12:00",
+   "bars": 52,
+   "last_bar": "2026-12-27 16:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
@@ -150,12 +152,12 @@
  ],
  "last_weekly": "2026-W52",
  "final_sent": false,
- "last_run": "2026-12-27T19:40:32.185444+00:00",
+ "last_run": "2026-12-27T23:45:47.394822+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "BREAKDOWN"
  },
- "scans": 280,
+ "scans": 281,
  "log": [
   {
    "t": "2026-11-17 05:02",
@@ -224,12 +226,12 @@
   }
  ],
  "cutter": {
-  "at": "2026-12-27T19:40",
+  "at": "2026-12-27T23:45",
   "passed_closed": 1,
   "passed_live": 0,
   "div_valid": false,
   "in_zone": false,
-  "price": 50177.03,
+  "price": 49118.13,
   "items_live": {
    "volume": false,
    "div": false,
