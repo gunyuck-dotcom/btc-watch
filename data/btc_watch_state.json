@@ -115,8 +115,8 @@
    "risk": 4986.195300166306,
    "ext": 50704.68,
    "be": false,
-   "bars": 52,
-   "last_bar": "2026-12-27 16:00",
+   "bars": 54,
+   "last_bar": "2026-12-28 00:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
@@ -139,8 +139,8 @@
    "risk": 4986.195300166306,
    "ext": 50704.68,
    "be": false,
-   "bars": 52,
-   "last_bar": "2026-12-27 16:00",
+   "bars": 54,
+   "last_bar": "2026-12-28 00:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
@@ -150,14 +150,14 @@
    "mfe_R": 0.76
   }
  ],
- "last_weekly": "2026-W52",
+ "last_weekly": "2026-W53",
  "final_sent": false,
- "last_run": "2026-12-27T23:45:47.394822+00:00",
+ "last_run": "2026-12-28T06:08:42.437513+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "BREAKDOWN"
  },
- "scans": 281,
+ "scans": 282,
  "log": [
   {
    "t": "2026-11-17 05:02",
@@ -223,15 +223,20 @@
    "t": "2026-12-23 21:17",
    "kind": "close",
    "text": "#2 4h LONG +0.37R (filtered)"
+  },
+  {
+   "t": "2026-12-28 06:08",
+   "kind": "weekly",
+   "text": "weekly report sent · BREAKDOWN"
   }
  ],
  "cutter": {
-  "at": "2026-12-27T23:45",
-  "passed_closed": 1,
+  "at": "2026-12-28T06:08",
+  "passed_closed": 0,
   "passed_live": 0,
   "div_valid": false,
   "in_zone": false,
-  "price": 49118.13,
+  "price": 48454.51,
   "items_live": {
    "volume": false,
    "div": false,
