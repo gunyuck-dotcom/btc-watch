@@ -115,8 +115,8 @@
    "risk": 4986.195300166306,
    "ext": 50704.68,
    "be": false,
-   "bars": 63,
-   "last_bar": "2026-12-29 12:00",
+   "bars": 64,
+   "last_bar": "2026-12-29 16:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
@@ -139,8 +139,8 @@
    "risk": 4986.195300166306,
    "ext": 50704.68,
    "be": false,
-   "bars": 63,
-   "last_bar": "2026-12-29 12:00",
+   "bars": 64,
+   "last_bar": "2026-12-29 16:00",
    "status": "OPEN",
    "rsi1": 26.4,
    "rsi2": 37.6,
@@ -152,12 +152,12 @@
  ],
  "last_weekly": "2026-W53",
  "final_sent": false,
- "last_run": "2026-12-29T17:55:57.390751+00:00",
+ "last_run": "2026-12-29T23:29:06.431756+00:00",
  "weekly_bias": {
   "bias": "BEAR",
   "state": "BREAKDOWN"
  },
- "scans": 286,
+ "scans": 287,
  "log": [
   {
    "t": "2026-11-17 05:02",
@@ -231,12 +231,12 @@
   }
  ],
  "cutter": {
-  "at": "2026-12-29T17:55",
+  "at": "2026-12-29T23:29",
   "passed_closed": 0,
   "passed_live": 0,
   "div_valid": false,
   "in_zone": false,
-  "price": 48103.19,
+  "price": 48112.51,
   "items_live": {
    "volume": false,
    "div": false,
